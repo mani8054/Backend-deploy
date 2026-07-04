@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/css/Display.css">
+</head>
+<body>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>FatherName</th>
+                <th>Mobile</th>
+                <th colspan="2">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% students.forEach(student => { %>
+                <tr>
+                    <td><%= student.name %></td>
+                    <td><%= student.father %></td>
+                    <td><%= student.phone %></td>
+                    <td>
+                    <a href="/delete/<%= student._id %>">
+                        <button style="background-color: red; color: wheat;">Delete</button>
+                    </a>
+                </td>
+                <td>
+                    <a href="/update/<%= student._id %>">
+                        <button style="background-color: green; color: white;">update</button>
+                    </a>
+                </td>
+                </tr>
+            <% }) %>
+        </tbody>
+    </table>
+    <% if(message){ %>
+        <h2><%= message %></h2>
+    <% } %>
+</body>
+</html>

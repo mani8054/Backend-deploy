@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Student</title>
+
+    <link rel="stylesheet" href="/css/update.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h2>Update Student</h2>
+
+    <form action="/update/<%= data._id %>" method="POST">
+
+        <label>Name</label>
+        <input type="text" name="name" value="<%= data.name %>" required>
+
+        <label>Father Name</label>
+        <input type="text" name="father" value="<%= data.father %>" required>
+
+        <label>Phone</label>
+        <input type="number" name="phone" value="<%= data.phone %>" required>
+
+        <button type="submit">Update Student</button>
+
+    </form>
+
+    <a href="/Display" class="back-btn">⬅ Back to Student List</a>
+
+</div>
+
+</body>
+</html>
